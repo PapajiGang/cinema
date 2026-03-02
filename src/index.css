@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================
+   Custom CSS untuk Aplikasi Bioskop
+   ========================================== */
+
+/* Membuat background default agar gelap (mengikuti tema aplikasi) */
+body {
+  background-color: #0f172a; /* Warna slate-900 */
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* menyembunyikan scrollbar agar tampilan mobile lebih bersih */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Untuk Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Animasi Fade In (untuk kartu tiket sukses) */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Style untuk mode cetak tiket (Print Friendly) */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  /* Hanya menampilkan area dengan class 'print-area' saat print */
+  .print-area, .print-area * {
+    visibility: visible;
+  }
+  
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background-color: white !important;
+    color: black !important;
+    padding: 20px;
+  }
+}
